@@ -15,6 +15,24 @@ function ForeverMaker.ClientGame()
 	return nil
 end
 
+-- Forever's second name is the surname. The realm from GetRealmName is the ruleset, such as PvP.
+-- A full player name "Drew Pizza" splits on the space. Classic keeps the realm when the second name is empty.
+function ForeverMaker.CharacterIdentity(name, second, realmName, game)
+	if game == "forever" then
+		if type(name) == "string" and (type(second) ~= "string" or second == "") then
+			local first, surname = name:match("^(%S+)%s+(%S+)$")
+			if first and surname then
+				return first, surname
+			end
+		end
+		return name, second
+	end
+	if type(second) ~= "string" or second == "" then
+		return name, realmName
+	end
+	return name, second
+end
+
 local function CharacterMatches(entry, character)
 	if type(entry.name) ~= "string" then
 		return true

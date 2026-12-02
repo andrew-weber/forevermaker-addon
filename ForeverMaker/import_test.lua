@@ -239,6 +239,18 @@ ForeverMakerInbox = {
 	{ game = "classic", name = "Lyra", realm = "Westfall", text = public },
 }
 Check("named inbox keeps the matching character", ForeverMaker.ApplyInbox(namedDb, "classic", { name = "Daklulim", realm = "Westfall" }) == 1 and namedDb.quests[first.id].inbox and not namedDb.quests["k3J8aQ_z"])
+local drew, pizza = ForeverMaker.CharacterIdentity("Drew", "Pizza", "PvP", "forever")
+Check("forever surname stays", drew == "Drew" and pizza == "Pizza")
+local splitName, splitSurname = ForeverMaker.CharacterIdentity("Drew Pizza", nil, "PvP", "forever")
+Check("forever full name splits", splitName == "Drew" and splitSurname == "Pizza")
+local classicName, classicRealm = ForeverMaker.CharacterIdentity("Daklulim", nil, "Westfall", "classic")
+Check("classic realm stays", classicName == "Daklulim" and classicRealm == "Westfall")
+local pizzaDb = { quests = {}, order = {} }
+ForeverMakerInbox = {
+	{ game = "forever", name = "Drew", surname = "Pizza", text = public },
+}
+Check("drew pizza keeps the surname", ForeverMaker.ApplyInbox(pizzaDb, "forever", { name = "Drew", realm = "Pizza" }) == 1 and pizzaDb.quests["k3J8aQ_z"])
+Check("ruleset is not the surname", ForeverMaker.ApplyInbox({ quests = {}, order = {} }, "forever", { name = "Drew", realm = "PvP" }) == 0)
 local pasted = ForeverMaker.Parse(public)
 Check("a pasted quest stays", ForeverMaker.Apply(namedDb, pasted) == "saved" and not namedDb.quests["k3J8aQ_z"].inbox)
 ForeverMakerInbox = {}

@@ -48,11 +48,19 @@ function ForeverMaker.ReportClearedLimits(db)
 end
 
 function ForeverMaker.ThisCharacter()
-	local name, realm = UnitName("player")
-	if type(realm) ~= "string" or realm == "" then
-		realm = GetRealmName()
+	local name, second = UnitName("player")
+	if type(UnitNameUnmodified) == "function" then
+		local first, surname = UnitNameUnmodified("player")
+		if type(first) == "string" and first ~= "" then
+			name = first
+		end
+		if type(surname) == "string" and surname ~= "" then
+			second = surname
+		end
 	end
-	return GetServerTime(), name, realm, UnitLevel("player")
+	local game = ForeverMaker.ClientGame and ForeverMaker.ClientGame()
+	name, second = ForeverMaker.CharacterIdentity(name, second, GetRealmName(), game)
+	return GetServerTime(), name, second, UnitLevel("player")
 end
 
 function ForeverMaker.PlayerClassId()
