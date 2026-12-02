@@ -124,12 +124,24 @@ local function ParseGoal(rest, expectedPos)
 	}
 end
 
+local function PlainPunctuation(text)
+	text = string.gsub(text, "\226\128\148", "-")
+	text = string.gsub(text, "\226\128\147", "-")
+	text = string.gsub(text, "\226\128\152", "'")
+	text = string.gsub(text, "\226\128\153", "'")
+	text = string.gsub(text, "\226\128\156", "\"")
+	text = string.gsub(text, "\226\128\157", "\"")
+	text = string.gsub(text, "\194\160", " ")
+	return text
+end
+
 function ForeverMaker.Parse(text)
 	if type(text) ~= "string" then
 		return nil, "Paste a quest string."
 	end
 	text = string.gsub(text, "\r\n", "\n")
 	text = string.gsub(text, "\r", "\n")
+	text = PlainPunctuation(text)
 	text = string.gsub(text, "^\239\187\191", "")
 	text = string.gsub(text, "^%s+", "")
 	text = string.gsub(text, "%s+$", "")

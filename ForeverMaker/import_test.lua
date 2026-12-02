@@ -51,6 +51,9 @@ Check("bad id", bad == "That quest id is not one this addon can store.")
 local public = "!FM:1!\nid k3J8aQ_z\nrev 1\ntitle Boar trouble\ndesc Clear the field.\ngoal 1 kill 10 npc 708 Mangy Boar"
 quest, err = ForeverMaker.Parse(public)
 Check("public id", quest and quest.id == "k3J8aQ_z" and quest.title == "Boar trouble" and quest.desc == "Clear the field." and quest.goals[1].name == "Mangy Boar" and quest.goals[1].gameId == 708 and not err)
+local dashed = string.gsub(public, "Clear the field.", "Earth, fire, water, air\226\128\148and a fifth.")
+quest, err = ForeverMaker.Parse(dashed)
+Check("em dash in the description", quest and quest.desc == "Earth, fire, water, air-and a fifth." and not err)
 
 local limited = public .. "\nconstraint 1 level < 5"
 quest, err = ForeverMaker.Parse(limited)
