@@ -1,6 +1,6 @@
 # ForeverMaker
 
-ForeverMaker is a quest addon for WoW Classic Era and WoW Forever. The website at [forevermaker.xyz](https://forevermaker.xyz) stores the quest. This addon tracks it in the game. Quests move between them as text you copy and paste.
+ForeverMaker is a quest addon for WoW Classic Era and WoW Forever. The website at [forevermaker.xyz](https://forevermaker.xyz) stores the quest. The companion writes accepted quests into this addon. This addon tracks them in the game.
 
 ## Install
 
@@ -13,15 +13,11 @@ Type `/fm` or `/forevermaker` to open the quest log.
 
 Draw the quest log with our own frames. Forever does not include Classic's `QuestLogTitleButtonTemplate`. Inheriting that template makes `CreateFrame` fail, the list stops drawing, and the log stays at zero quests even though the quest was saved. This has happened twice. List rows are plain buttons with their own text, highlight, and check mark. Do not inherit a Blizzard quest-log template unless it is confirmed on both Classic Era and Forever.
 
+A collect or loot goal shows the item icon beside its name. Resting the cursor on that icon opens the game's item tooltip. The icon is a plain button, not `ItemButtonTemplate`. The picture and the stats come from the client, so they appear when that item exists in the game you are playing.
+
 ## Take a quest into the game
 
-1. Open a saved quest on the website and choose **Export Quest**. That copies a short text block.
-2. In the game, open the quest log and choose **Import**.
-3. Paste the block, choose **Check**, then **Save**.
-
-Pasting the same quest again keeps the progress you already have. A newer copy of that quest replaces it and starts the counts over. An older copy is refused.
-
-The companion can write the quests this account accepted into `InboxData.lua`. A `/reload` reads that file. A quest that is already in the log keeps its counts.
+The companion writes the quests this account accepted into `InboxData.lua`. A `/reload` reads that file. A quest that is already in the log keeps its counts. A quest the inbox delivered earlier leaves the log when it is no longer listed. The quest log has no Import or Remove.
 
 ## What the addon counts
 

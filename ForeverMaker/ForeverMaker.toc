@@ -1,8 +1,8 @@
 ## Interface: 11509, 16001
 ## Title: ForeverMaker
-## Notes: Paste a quest, track killing blows and items you have, and show them in a quest log.
+## Notes: Track killing blows and items you have, and show accepted quests in a quest log.
 ## Author: ForeverMaker
-## Version: 0.2.2
+## Version: 0.2.5
 ## SavedVariablesPerCharacter: ForeverMakerDB
 ## LoadSavedVariablesFirst: true
 
